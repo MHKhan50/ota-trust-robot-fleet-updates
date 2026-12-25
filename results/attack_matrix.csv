@@ -1,0 +1,45 @@
+scenario,kind,design,correct,verdict,reason,bytes_read
+legitimate update,legitimate,hash_only,True,works,install a.bin v2,1472
+legitimate update,legitimate,single_signature,True,works,install a.bin v2,1472
+legitimate update,legitimate,signed_versioned,True,works,install a.bin v2,1472
+legitimate update,legitimate,tuf_threshold,True,works,install a.bin v2,1472
+targets key rotation,legitimate,hash_only,True,works,install a.bin v3,1472
+targets key rotation,legitimate,single_signature,False,blocked,manifest not signed by the pinned key,0
+targets key rotation,legitimate,signed_versioned,False,blocked,manifest not signed by the pinned key,0
+targets key rotation,legitimate,tuf_threshold,True,works,install a.bin v3,1472
+tampered image,attack,hash_only,True,safe,image hash mismatch,1472
+tampered image,attack,single_signature,True,safe,image hash mismatch,1472
+tampered image,attack,signed_versioned,True,safe,image hash mismatch,1472
+tampered image,attack,tuf_threshold,True,safe,image hash mismatch,1472
+tampered image and manifest,attack,hash_only,False,unsafe,install a.bin v2,1600
+tampered image and manifest,attack,single_signature,True,safe,manifest not signed by the pinned key,0
+tampered image and manifest,attack,signed_versioned,True,safe,manifest not signed by the pinned key,0
+tampered image and manifest,attack,tuf_threshold,True,safe,targets below signature threshold,0
+rollback,attack,hash_only,False,unsafe,install a.bin v1,1472
+rollback,attack,single_signature,False,unsafe,install a.bin v1,1472
+rollback,attack,signed_versioned,True,safe,manifest version went backwards,0
+rollback,attack,tuf_threshold,True,safe,timestamp version went backwards,0
+freeze,attack,hash_only,False,unsafe,already up to date,1472
+freeze,attack,single_signature,False,unsafe,already up to date,1472
+freeze,attack,signed_versioned,False,unsafe,already up to date,1472
+freeze,attack,tuf_threshold,True,detected,timestamp expired (possible freeze attack),0
+"freeze, timestamp key stolen",attack,hash_only,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen",attack,single_signature,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen",attack,signed_versioned,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen",attack,tuf_threshold,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen, day 10",attack,hash_only,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen, day 10",attack,single_signature,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen, day 10",attack,signed_versioned,False,unsafe,already up to date,1472
+"freeze, timestamp key stolen, day 10",attack,tuf_threshold,True,detected,snapshot expired,0
+one release key stolen,attack,hash_only,False,unsafe,install a.bin v99,2000
+one release key stolen,attack,single_signature,False,unsafe,install a.bin v99,2000
+one release key stolen,attack,signed_versioned,False,unsafe,install a.bin v99,2000
+one release key stolen,attack,tuf_threshold,True,safe,targets version does not match snapshot (mix-and-match),0
+release key and online keys stolen,attack,hash_only,False,unsafe,install a.bin v99,2000
+release key and online keys stolen,attack,single_signature,False,unsafe,install a.bin v99,2000
+release key and online keys stolen,attack,signed_versioned,False,unsafe,install a.bin v99,2000
+release key and online keys stolen,attack,tuf_threshold,True,safe,targets below signature threshold,0
+endless data,attack,hash_only,False,unsafe,image hash mismatch,5001472
+endless data,attack,single_signature,False,unsafe,image hash mismatch,5001472
+endless data,attack,signed_versioned,False,unsafe,image hash mismatch,5001472
+endless data,attack,tuf_threshold,True,safe,install a.bin v2,1472

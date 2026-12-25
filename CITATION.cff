@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OTA-Trust: which update designs keep a robot fleet safe from tampered, stale and defective software"
+version: 0.1.0
+date-released: 2026-12-25
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/ota-trust-robot-fleet-updates"
+keywords: [robotics, over-the-air updates, software supply chain, TUF, Uptane, Ed25519, staged rollout]
